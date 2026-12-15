@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ustaya ikonu: panelin favicon.svg'si, yuvarlak köşeli. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M280,0H744A280,280 0,0 1,1024 280V744A280,280 0,0 1,744 1024H280A280,280 0,0 1,0 744V280A280,280 0,0 1,280 0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M295,277H425V617H599V277H729V617A130,130 0,0 1,599 747H295Z" />
+</vector>

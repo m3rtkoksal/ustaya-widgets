@@ -1,0 +1,20 @@
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.keystore
+*.jks
+
+# iOS (proje XcodeGen ile üretilir)
+ios/*.xcodeproj/
+ios/App/Info.plist
+ios/Widget/Info.plist
+ios/App/UstayaPanel.entitlements
+ios/Widget/UstayaWidget.entitlements
+xcuserdata/
+DerivedData/
+.DS_Store
+
+.env*

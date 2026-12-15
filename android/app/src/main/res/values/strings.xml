@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ustaya Panel</string>
+    <string name="widget_name">Ustaya Bugün</string>
+    <string name="widget_description">Teklifsiz iş, satış ve bugünün sayıları</string>
+</resources>
