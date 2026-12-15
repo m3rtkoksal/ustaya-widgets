@@ -11,7 +11,7 @@ Gösterilenler: teklifsiz iş, bugünkü paket satışı, toplam üye, bugün a�
 - Widget yaklaşık 30 dakikada bir panelin kullandığı uçlardan okur:
   - `GET /admin/jobs/today`: açılan iş, verilen teklif, tamamlanan ve iptal edilen iş, yeni müşteri ve usta
   - `GET /admin/jobs/unquoted?olderThanHours=0`: teklifsiz iş sayısı (`meta.total`)
-  - `GET /admin/users?role=CUSTOMER` ve `role=CRAFTSMAN`: toplam üye (`meta.total` toplamı, yöneticiler hariç)
+  - `GET /admin/users?excludeProtected=true`: toplam üye, panelin Üyeler sayfasıyla aynı (`meta.total`)
   - `GET /admin/offer-credit-purchases?limit=100`: bugün (İstanbul saatiyle) yapılan paket satışı
 - Oturum düşerse (401/403) anahtar silinir, widget "Giriş yap" gösterir. Ağ hatasında son sayılar kalır.
 - API adresi `https://api.mika.technology`, panel `https://ustaya-panel.onrender.com/`.

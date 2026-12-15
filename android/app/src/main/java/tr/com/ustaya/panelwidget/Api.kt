@@ -86,8 +86,8 @@ object Api {
         val unquoted = async(Dispatchers.IO) {
             call("GET", "/admin/jobs/unquoted?page=1&limit=1&olderThanHours=0", token)
         }
-        val customers = async(Dispatchers.IO) { total("/admin/users?page=1&limit=1&role=CUSTOMER", token) }
-        val craftsmen = async(Dispatchers.IO) { total("/admin/users?page=1&limit=1&role=CRAFTSMAN", token) }
+        // Panelin Üyeler sayfasıyla aynı sayı: tüm roller, demo hesaplar hariç.
+        val members = async(Dispatchers.IO) { total("/admin/users?page=1&limit=1&excludeProtected=true", token) }
         val sales = async(Dispatchers.IO) { salesToday(token) }
 
         val t = today.await()
@@ -97,12 +97,10 @@ object Api {
         if (jobsOpened == null || quotesGiven == null || unquotedTotal == null) {
             throw ApiException(500, "Sayılar okunamadı.")
         }
-        val c = customers.await()
-        val k = craftsmen.await()
         Stats(
             unquoted = unquotedTotal,
             salesToday = sales.await(),
-            members = if (c != null && k != null) c + k else null,
+            members = members.await(),
             jobsOpened = jobsOpened,
             quotesGiven = quotesGiven,
             jobsCompleted = t.optWhole("jobsCompleted"),

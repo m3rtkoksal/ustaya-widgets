@@ -44,8 +44,8 @@ enum Api {
     static func stats(token: String) async throws -> Stats {
         async let today = call("GET", "/admin/jobs/today", token: token)
         async let unquoted = call("GET", "/admin/jobs/unquoted?page=1&limit=1&olderThanHours=0", token: token)
-        async let customers = total("/admin/users?page=1&limit=1&role=CUSTOMER", token: token)
-        async let craftsmen = total("/admin/users?page=1&limit=1&role=CRAFTSMAN", token: token)
+        // Panelin Üyeler sayfasıyla aynı sayı: tüm roller, demo hesaplar hariç.
+        async let members = total("/admin/users?page=1&limit=1&excludeProtected=true", token: token)
         async let sales = salesToday(token: token)
 
         let t = try await today
@@ -55,12 +55,10 @@ enum Api {
               let unquotedTotal = whole((u["meta"] as? [String: Any])?["total"])
         else { throw ApiError(status: 500, message: "Sayılar okunamadı.") }
 
-        let c = try await customers
-        let k = try await craftsmen
         return Stats(
             unquoted: unquotedTotal,
             salesToday: try await sales,
-            members: c.flatMap { c in k.map { c + $0 } },
+            members: try await members,
             jobsOpened: jobsOpened,
             quotesGiven: quotesGiven,
             jobsCompleted: whole(t["jobsCompleted"]),

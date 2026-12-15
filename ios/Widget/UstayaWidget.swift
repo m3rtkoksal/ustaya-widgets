@@ -161,7 +161,8 @@ private struct LargeView: View {
                     UstayaLogo(size: 32)
                     Text("Bugün").font(.system(size: 17, weight: .heavy)).foregroundStyle(.white)
                     Spacer()
-                    Text(Date.now, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(Locale(identifier: "tr_TR")))
+                    Text(Date.now, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
+                        .environment(\.locale, Locale(identifier: "tr_TR"))
                         .font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.navyMuted)
                 }
                 HStack(spacing: 14) {
