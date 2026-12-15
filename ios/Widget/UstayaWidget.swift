@@ -105,18 +105,19 @@ private struct SmallView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
-                UstayaLogo(size: 28)
-                Text("Teklifsiz").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+                UstayaLogo(size: 24)
+                Text("Bugün").font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
             }
             Spacer(minLength: 0)
             Text(n(s?.unquoted))
-                .font(.system(size: 52, weight: .heavy)).foregroundStyle(.white)
+                .font(.system(size: 42, weight: .heavy)).foregroundStyle(.white)
                 .minimumScaleFactor(0.5).lineLimit(1).contentTransition(.numericText())
-            Text("iş teklif bekliyor").font(.system(size: 13, weight: .medium)).foregroundStyle(Brand.navyMuted)
-            Text("\(n(s?.salesToday)) satış").font(.system(size: 13, weight: .bold)).foregroundStyle(Brand.orangeOnNavy)
+            Text("teklifsiz iş").font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
+            Text("\(n(s?.quotesGiven)) teklif verildi").font(.system(size: 12, weight: .medium)).foregroundStyle(Brand.navyMuted).lineLimit(1)
+            Text("\(n(s?.salesToday)) satış").font(.system(size: 12, weight: .bold)).foregroundStyle(Brand.orangeOnNavy).lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .padding(16)
+        .padding(14)
     }
 }
 
@@ -131,10 +132,11 @@ private struct MediumView: View {
                 }
                 Spacer(minLength: 0)
                 Text(n(s?.unquoted))
-                    .font(.system(size: 42, weight: .heavy)).foregroundStyle(.white)
+                    .font(.system(size: 36, weight: .heavy)).foregroundStyle(.white)
                     .minimumScaleFactor(0.5).lineLimit(1)
                 Text("teklifsiz iş").font(.system(size: 13, weight: .bold)).foregroundStyle(.white)
-                Text("\(n(s?.salesToday)) satış").font(.system(size: 13, weight: .bold)).foregroundStyle(Brand.orangeOnNavy)
+                Text("\(n(s?.quotesGiven)) teklif verildi").font(.system(size: 12, weight: .medium)).foregroundStyle(Brand.navyMuted).lineLimit(1)
+                Text("\(n(s?.salesToday)) satış").font(.system(size: 12, weight: .bold)).foregroundStyle(Brand.orangeOnNavy).lineLimit(1)
             }
             .padding(16)
             .frame(width: 148, alignment: .leading)
@@ -174,9 +176,15 @@ private struct LargeView: View {
                             .background(Brand.orange, in: Capsule())
                     }
                     Spacer(minLength: 8)
-                    VStack(alignment: .trailing, spacing: 0) {
-                        Text(n(s?.salesToday)).font(.system(size: 32, weight: .heavy)).foregroundStyle(.white).lineLimit(1)
-                        Text("satış").font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.navyMuted)
+                    VStack(alignment: .trailing, spacing: 2) {
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(n(s?.salesToday)).font(.system(size: 22, weight: .heavy)).foregroundStyle(.white).lineLimit(1)
+                            Text("satış").font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.navyMuted)
+                        }
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(n(s?.quotesGiven)).font(.system(size: 22, weight: .heavy)).foregroundStyle(.white).lineLimit(1)
+                            Text("teklif").font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.navyMuted)
+                        }
                     }
                     .padding(.leading, 14)
                     .overlay(alignment: .leading) { Rectangle().fill(.white.opacity(0.16)).frame(width: 1) }
@@ -188,7 +196,7 @@ private struct LargeView: View {
             VStack(spacing: 8) {
                 CardRow(("Toplam üye", s?.members), ("Açılan iş", s?.jobsOpened))
                 CardRow(("Yeni müşteri", s?.customersJoined), ("Yeni usta", s?.craftsmenJoined))
-                CardRow(("Verilen teklif", s?.quotesGiven), ("Tamamlanan iş", s?.jobsCompleted))
+                CardRow(("Tamamlanan iş", s?.jobsCompleted), ("İptal edilen", s?.jobsCancelled))
             }
             .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 16)
         }

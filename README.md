@@ -2,14 +2,14 @@
 
 Ustaya yönetici paneli için iPhone ve Android ana ekran widget'ları. Panelin "Bugün" sayılarını gösterir; dokununca paneli Brave'de (yoksa varsayılan tarayıcıda) açar.
 
-Gösterilenler: teklifsiz iş, bugünkü paket satışı, toplam üye, bugün açılan iş, bugün üye olan müşteri ve usta, verilen teklif, tamamlanan iş.
+Gösterilenler: teklifsiz iş, bugünkü paket satışı, toplam üye, bugün açılan iş, bugün üye olan müşteri ve usta, verilen teklif, tamamlanan ve iptal edilen iş.
 
 ## Nasıl çalışır
 
 - Uygulamayı ilk açışta panel hesabıyla giriş yapılır (`POST /auth/login`). Yalnız ADMIN ve VIEWER rolleri kabul edilir.
 - Şifre saklanmaz. Dönen oturum anahtarı cihazda şifreli tutulur: iOS'ta Keychain (uygulama ve widget aynı grubu paylaşır), Android'de EncryptedSharedPreferences.
 - Widget yaklaşık 30 dakikada bir panelin kullandığı uçlardan okur:
-  - `GET /admin/jobs/today`: açılan iş, verilen teklif, tamamlanan iş, yeni müşteri ve usta
+  - `GET /admin/jobs/today`: açılan iş, verilen teklif, tamamlanan ve iptal edilen iş, yeni müşteri ve usta
   - `GET /admin/jobs/unquoted?olderThanHours=0`: teklifsiz iş sayısı (`meta.total`)
   - `GET /admin/users?role=CUSTOMER` ve `role=CRAFTSMAN`: toplam üye (`meta.total` toplamı, yöneticiler hariç)
   - `GET /admin/offer-credit-purchases?limit=100`: bugün (İstanbul saatiyle) yapılan paket satışı

@@ -27,6 +27,7 @@ data class Stats(
     val jobsOpened: Int,
     val quotesGiven: Int,
     val jobsCompleted: Int?,
+    val jobsCancelled: Int?,
     val customersJoined: Int?,
     val craftsmenJoined: Int?,
     val fetchedAt: Long,
@@ -38,6 +39,7 @@ data class Stats(
         put("jobsOpened", jobsOpened)
         put("quotesGiven", quotesGiven)
         put("jobsCompleted", jobsCompleted ?: JSONObject.NULL)
+        put("jobsCancelled", jobsCancelled ?: JSONObject.NULL)
         put("customersJoined", customersJoined ?: JSONObject.NULL)
         put("craftsmenJoined", craftsmenJoined ?: JSONObject.NULL)
         put("fetchedAt", fetchedAt)
@@ -53,6 +55,7 @@ data class Stats(
                 jobsOpened = o.getInt("jobsOpened"),
                 quotesGiven = o.getInt("quotesGiven"),
                 jobsCompleted = o.optWhole("jobsCompleted"),
+                jobsCancelled = o.optWhole("jobsCancelled"),
                 customersJoined = o.optWhole("customersJoined"),
                 craftsmenJoined = o.optWhole("craftsmenJoined"),
                 fetchedAt = o.getLong("fetchedAt"),
@@ -103,6 +106,7 @@ object Api {
             jobsOpened = jobsOpened,
             quotesGiven = quotesGiven,
             jobsCompleted = t.optWhole("jobsCompleted"),
+            jobsCancelled = t.optWhole("jobsCancelled"),
             customersJoined = t.optWhole("customersJoined"),
             craftsmenJoined = t.optWhole("craftsmenJoined"),
             fetchedAt = System.currentTimeMillis(),

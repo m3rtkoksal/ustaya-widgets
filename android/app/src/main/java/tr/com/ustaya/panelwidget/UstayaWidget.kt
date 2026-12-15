@@ -152,16 +152,17 @@ private fun Content(stats: Stats?, open: Action) {
 
 @Composable
 private fun Small(s: Stats?, open: Action) {
-    Column(GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.bg_navy)).padding(16.dp).clickable(open)) {
+    Column(GlanceModifier.fillMaxSize().background(ImageProvider(R.drawable.bg_navy)).padding(14.dp).clickable(open)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Logo(28.dp)
+            Logo(24.dp)
             Spacer(GlanceModifier.width(8.dp))
-            Text("Teklifsiz", style = style(15.sp, white), maxLines = 1)
+            Text("Bugün", style = style(14.sp, white), maxLines = 1)
         }
         Spacer(GlanceModifier.defaultWeight())
-        Text(n(s?.unquoted), style = style(48.sp, white), maxLines = 1)
-        Text("iş teklif bekliyor", style = style(13.sp, navyMuted, bold = false), maxLines = 1)
-        Text("${n(s?.salesToday)} satış", style = style(13.sp, orangeOnNavy), maxLines = 1)
+        Text(n(s?.unquoted), style = style(42.sp, white), maxLines = 1)
+        Text("teklifsiz iş", style = style(13.sp, white), maxLines = 1)
+        Text("${n(s?.quotesGiven)} teklif verildi", style = style(12.sp, navyMuted, bold = false), maxLines = 1)
+        Text("${n(s?.salesToday)} satış", style = style(12.sp, orangeOnNavy), maxLines = 1)
     }
 }
 
@@ -175,9 +176,10 @@ private fun Wide(s: Stats?, open: Action) {
                 Text("Bugün", style = style(15.sp, white), maxLines = 1)
             }
             Spacer(GlanceModifier.defaultWeight())
-            Text(n(s?.unquoted), style = style(40.sp, white), maxLines = 1)
+            Text(n(s?.unquoted), style = style(36.sp, white), maxLines = 1)
             Text("teklifsiz iş", style = style(13.sp, white), maxLines = 1)
-            Text("${n(s?.salesToday)} satış", style = style(13.sp, orangeOnNavy), maxLines = 1)
+            Text("${n(s?.quotesGiven)} teklif verildi", style = style(12.sp, navyMuted, bold = false), maxLines = 1)
+            Text("${n(s?.salesToday)} satış", style = style(12.sp, orangeOnNavy), maxLines = 1)
         }
         Column(GlanceModifier.defaultWeight().fillMaxHeight().padding(12.dp)) {
             CardRow("Toplam üye" to s?.members, "Açılan iş" to s?.jobsOpened, GlanceModifier.defaultWeight(), small = true)
@@ -209,8 +211,16 @@ private fun Large(s: Stats?, open: Action, roomy: Boolean) {
                     }
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(n(s?.salesToday), style = style(32.sp, white), maxLines = 1)
-                    Text("satış", style = style(13.sp, navyMuted, bold = false), maxLines = 1)
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(n(s?.salesToday), style = style(22.sp, white), maxLines = 1)
+                        Spacer(GlanceModifier.width(4.dp))
+                        Text("satış", style = style(13.sp, navyMuted, bold = false), maxLines = 1)
+                    }
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(n(s?.quotesGiven), style = style(22.sp, white), maxLines = 1)
+                        Spacer(GlanceModifier.width(4.dp))
+                        Text("teklif", style = style(13.sp, navyMuted, bold = false), maxLines = 1)
+                    }
                 }
             }
         }
@@ -220,7 +230,7 @@ private fun Large(s: Stats?, open: Action, roomy: Boolean) {
             CardRow("Yeni müşteri" to s?.customersJoined, "Yeni usta" to s?.craftsmenJoined, GlanceModifier.defaultWeight())
             if (roomy) {
                 Spacer(GlanceModifier.height(8.dp))
-                CardRow("Verilen teklif" to s?.quotesGiven, "Tamamlanan iş" to s?.jobsCompleted, GlanceModifier.defaultWeight())
+                CardRow("Tamamlanan iş" to s?.jobsCompleted, "İptal edilen" to s?.jobsCancelled, GlanceModifier.defaultWeight())
             }
         }
     }

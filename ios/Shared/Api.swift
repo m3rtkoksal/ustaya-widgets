@@ -8,13 +8,14 @@ struct Stats: Codable, Equatable {
     var jobsOpened: Int
     var quotesGiven: Int
     var jobsCompleted: Int?
+    var jobsCancelled: Int?
     var customersJoined: Int?
     var craftsmenJoined: Int?
     var fetchedAt: Date
 
     static let sample = Stats(
         unquoted: 4, salesToday: 3, members: 858, jobsOpened: 1, quotesGiven: 0,
-        jobsCompleted: 0, customersJoined: 1, craftsmenJoined: 11, fetchedAt: .now
+        jobsCompleted: 0, jobsCancelled: 1, customersJoined: 1, craftsmenJoined: 11, fetchedAt: .now
     )
 }
 
@@ -63,6 +64,7 @@ enum Api {
             jobsOpened: jobsOpened,
             quotesGiven: quotesGiven,
             jobsCompleted: whole(t["jobsCompleted"]),
+            jobsCancelled: whole(t["jobsCancelled"]),
             customersJoined: whole(t["customersJoined"]),
             craftsmenJoined: whole(t["craftsmenJoined"]),
             fetchedAt: .now
